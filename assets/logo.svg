@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 250" role="img" aria-label="Ферма будущего">
+      <defs>
+        <g id="ear">
+          <path d="M0,0 Q-4,-45 0,-92" stroke="#c98a1c" stroke-width="4" fill="none" stroke-linecap="round"></path>
+          <g fill="#ffc530" stroke="#c98a1c" stroke-width="1.5">
+            <ellipse cx="-7" cy="-48" rx="5" ry="10" transform="rotate(-28 -7 -48)"></ellipse>
+            <ellipse cx="7" cy="-56" rx="5" ry="10" transform="rotate(28 7 -56)"></ellipse>
+            <ellipse cx="-7" cy="-66" rx="5" ry="10" transform="rotate(-28 -7 -66)"></ellipse>
+            <ellipse cx="7" cy="-74" rx="5" ry="10" transform="rotate(28 7 -74)"></ellipse>
+            <ellipse cx="-6" cy="-84" rx="5" ry="10" transform="rotate(-24 -6 -84)"></ellipse>
+            <ellipse cx="1" cy="-98" rx="5" ry="11"></ellipse>
+          </g>
+        </g>
+        <path id="arc" d="M36,201 Q160,179 284,201"></path>
+        <clipPath id="disc"><circle cx="160" cy="104" r="84"></circle></clipPath>
+      </defs>
+      <!-- солнце -->
+      <circle cx="160" cy="104" r="98" fill="none" stroke="#ffb81f" stroke-width="16" stroke-dasharray="15 23.48"></circle>
+      <circle cx="160" cy="104" r="84" fill="#ffe066" stroke="#f0a010" stroke-width="4"></circle>
+      <!-- холм и амбар -->
+      <g clip-path="url(#disc)"><ellipse cx="160" cy="186" rx="130" ry="46" fill="#6fc24a"></ellipse></g>
+      <use href="#ear" transform="translate(58,178) rotate(-20)"></use>
+      <use href="#ear" transform="translate(262,178) rotate(20)"></use>
+      <rect x="120" y="92" width="80" height="62" fill="#e2483d" stroke="#7d1f1b" stroke-width="3"></rect>
+      <polygon points="110,96 128,64 160,48 192,64 210,96" fill="#b3312b" stroke="#7d1f1b" stroke-width="3" stroke-linejoin="round"></polygon>
+      <polyline points="113,95 129,67 160,52 191,67 207,95" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"></polyline>
+      <circle cx="160" cy="78" r="9" fill="#ffe9a8" stroke="#fff" stroke-width="3"></circle>
+      <g fill="#c93a31" stroke="#fff" stroke-width="3" stroke-linejoin="round">
+        <rect x="143" y="114" width="34" height="40"></rect><path d="M143,114 L177,154 M177,114 L143,154" fill="none"></path>
+      </g>
+      <!-- лента -->
+      <polygon points="34,172 6,176 20,196 6,220 40,214" fill="#c9500f" stroke="#7a2c05" stroke-width="3" stroke-linejoin="round"></polygon>
+      <polygon points="286,172 314,176 300,196 314,220 280,214" fill="#c9500f" stroke="#7a2c05" stroke-width="3" stroke-linejoin="round"></polygon>
+      <path d="M26,164 Q160,140 294,164 L294,216 Q160,192 26,216 Z" fill="#ff7a2e" stroke="#7a2c05" stroke-width="3" stroke-linejoin="round"></path>
+      <path d="M32,170 Q160,147 288,170" fill="none" stroke="#ffb27a" stroke-width="3" stroke-linecap="round"></path>
+      <text font-family="ui-rounded,'SF Pro Rounded','Nunito','Segoe UI','DejaVu Sans',system-ui,sans-serif" font-size="27" font-weight="900" fill="#fff" stroke="#7a2c05" stroke-width="5" paint-order="stroke" stroke-linejoin="round" text-anchor="middle">
+        <textPath href="#arc" startOffset="50%" textLength="238" lengthAdjust="spacingAndGlyphs">ФЕРМА БУДУЩЕГО</textPath>
+      </text>
+    </svg>
