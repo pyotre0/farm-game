@@ -214,6 +214,26 @@ h4{margin:6px 0 0;font-size:14px;text-transform:uppercase;letter-spacing:.5px;co
 .reel{width:76px;height:88px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:46px;box-shadow:inset 0 6px 8px rgba(0,0,0,.22)}
 .sky{min-height:64px;border-radius:16px;background:linear-gradient(#bfe9ff,#dff5c8);border:2px solid #e0c890;padding:10px 8px;font-size:30px;text-align:center;line-height:1.25}
 .sky small{font-size:13px;font-weight:700;color:#8a6a45}
+
+.world{position:absolute;inset:0;z-index:7;display:none;background:#6fc24a}
+.world.open{display:block}
+.map{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab;overscroll-behavior:contain}
+.map::-webkit-scrollbar{display:none}
+.land{position:relative;width:1300px;height:1100px;
+  background:radial-gradient(circle at 20% 30%,#8cd860 0 6px,transparent 7px) 0 0/90px 90px,
+    radial-gradient(circle at 70% 80%,#5cb03a 0 5px,transparent 6px) 0 0/70px 70px,linear-gradient(#7dcd4f,#62b83f)}
+.land>svg{position:absolute;inset:0;width:100%;height:100%}
+.obj{position:absolute;display:flex;flex-direction:column;align-items:center;background:none;padding:0;font-weight:900;font-size:14px;color:#fff;
+  text-shadow:0 1px 0 #2d6b18,0 0 5px rgba(0,60,0,.7)}
+.obj i{font-style:normal;font-size:70px;line-height:1.05;text-shadow:none;filter:drop-shadow(0 5px 0 rgba(0,0,0,.18))}
+.obj.big i{font-size:120px}
+.deco{position:absolute;font-size:50px;line-height:1;pointer-events:none;filter:drop-shadow(0 4px 0 rgba(0,0,0,.15))}
+.wplot{position:absolute;width:112px;height:112px}
+.lot{position:absolute;width:66px;height:66px;display:grid;place-items:center;font-size:44px;line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.18))}
+.lot.free{border:3px dashed rgba(255,255,255,.75);border-radius:14px;color:#fff;font-size:30px;font-weight:900;background:rgba(255,255,255,.12);filter:none}
+.wtop{position:absolute;left:0;right:0;top:0;padding:calc(var(--safe-t) + 10px) 12px 0;display:flex;gap:8px;align-items:center}
+.wtop .curr{flex:1}
+.wbar{position:absolute;left:0;right:0;bottom:0;padding:26px 12px calc(var(--safe-b) + 12px);background:linear-gradient(transparent,rgba(30,70,15,.7) 45%)}
 @media (max-height:640px){.round b{width:42px;height:42px;font-size:21px}.round{width:46px;font-size:0}.side{gap:8px}.mini button{height:36px}
   .tile small{display:none}.logo{width:min(70vw,34dvh)!important}}
 @media (max-height:620px){.tile{height:60px;font-size:13px}.tile svg{width:26px;height:26px}.play{height:58px;font-size:23px}.tagline{display:none}}
@@ -321,7 +341,7 @@ h4{margin:6px 0 0;font-size:14px;text-transform:uppercase;letter-spacing:.5px;co
   <nav class="menu">
     <button class="play" data-act="open" data-arg="levels">ИГРАТЬ <small>уровень <span id="playLvl">1</span></small><span class="dot" id="d-play"></span></button>
     <div class="grid">
-      <button class="tile" data-act="open" data-arg="farm"><svg viewBox="0 0 36 36"><polygon points="4,17 18,5 32,17" fill="#b3312b"/><rect x="8" y="16" width="20" height="15" fill="#e2483d"/><rect x="15" y="21" width="6" height="10" fill="#fff"/></svg>Ферма<span class="dot" id="d-farm"></span></button>
+      <button class="tile" data-act="world"><svg viewBox="0 0 36 36"><polygon points="4,17 18,5 32,17" fill="#b3312b"/><rect x="8" y="16" width="20" height="15" fill="#e2483d"/><rect x="15" y="21" width="6" height="10" fill="#fff"/></svg>Ферма<span class="dot" id="d-farm"></span></button>
       <button class="tile" data-act="open" data-arg="orders"><svg viewBox="0 0 36 36"><rect x="7" y="6" width="22" height="26" rx="3" fill="#c98a4b"/><rect x="10" y="10" width="16" height="19" fill="#fff"/><rect x="13" y="3" width="10" height="6" rx="2" fill="#8a5526"/><path d="M13,16h10M13,20h10M13,24h6" stroke="#58b934" stroke-width="2.5" stroke-linecap="round"/></svg>Заказы<span class="dot" id="d-orders"></span></button>
       <button class="tile" data-act="open" data-arg="town"><svg viewBox="0 0 36 36"><rect x="3" y="15" width="11" height="17" fill="#4fc3f7"/><rect x="14" y="6" width="10" height="26" fill="#ff9d1f"/><rect x="24" y="18" width="9" height="14" fill="#58b934"/><g fill="#fff"><rect x="6" y="18" width="2.5" height="3"/><rect x="6" y="24" width="2.5" height="3"/><rect x="17" y="10" width="2.5" height="3"/><rect x="17" y="16" width="2.5" height="3"/><rect x="17" y="22" width="2.5" height="3"/><rect x="27" y="21" width="2.5" height="3"/></g></svg>Город<span class="dot" id="d-town"></span></button>
     </div>
@@ -331,6 +351,31 @@ h4{margin:6px 0 0;font-size:14px;text-transform:uppercase;letter-spacing:.5px;co
       <button data-act="soon" data-arg="Рейтинг"><i>🏆</i>Рейтинг</button>
     </div>
   </nav>
+
+  <!-- Открытая ферма -->
+  <section class="world" id="world">
+    <div class="map" id="map"><div class="land">
+      <svg viewBox="0 0 1300 1100" aria-hidden="true">
+        <path d="M545,330 Q540,390 560,410 M560,410 H830 Q900,410 930,470 T1010,560" fill="none" stroke="#d9b676" stroke-width="46" stroke-linecap="round"/>
+        <path d="M545,330 Q540,390 560,410 M560,410 H830 Q900,410 930,470 T1010,560" fill="none" stroke="#e8cc92" stroke-width="30" stroke-linecap="round" stroke-dasharray="2 26"/>
+        <ellipse cx="190" cy="850" rx="160" ry="100" fill="#3f9fd8"/><ellipse cx="190" cy="842" rx="150" ry="90" fill="#63c1f2"/>
+        <ellipse cx="150" cy="820" rx="40" ry="12" fill="#9bdcff" opacity=".7"/>
+        <rect x="290" y="408" width="528" height="278" rx="26" fill="#5aa838" opacity=".55"/>
+        <rect x="930" y="440" width="330" height="420" rx="30" fill="#c9d98a" opacity=".6"/>
+      </svg>
+      <span class="deco" style="left:60px;top:70px">🌳</span><span class="deco" style="left:130px;top:40px">🌲</span><span class="deco" style="left:210px;top:110px">🌳</span>
+      <span class="deco" style="left:40px;top:300px">🌲</span><span class="deco" style="left:120px;top:420px">🌳</span><span class="deco" style="left:880px;top:60px">🌳</span>
+      <span class="deco" style="left:980px;top:120px">🌲</span><span class="deco" style="left:1100px;top:60px">🌳</span><span class="deco" style="left:1200px;top:180px">🌲</span>
+      <span class="deco" style="left:330px;top:880px">🌻</span><span class="deco" style="left:400px;top:930px">🌻</span><span class="deco" style="left:480px;top:890px">🌻</span>
+      <span class="deco" style="left:560px;top:960px">🌳</span><span class="deco" style="left:700px;top:900px">🌲</span><span class="deco" style="left:820px;top:980px">🌳</span>
+      <span class="deco" style="left:150px;top:800px;font-size:38px">🦆</span><span class="deco" style="left:230px;top:850px;font-size:30px">🦆</span>
+      <span class="deco" style="left:330px;top:250px;font-size:44px">🐔</span><span class="deco" style="left:390px;top:300px;font-size:36px">🐤</span>
+      <span class="deco" style="left:690px;top:170px;font-size:56px">🐄</span><span class="deco" style="left:60px;top:620px">🌷</span><span class="deco" style="left:1180px;top:950px">🌳</span>
+      <div id="wObjs"></div>
+    </div></div>
+    <div class="wtop"><button class="x" data-act="leave">✕</button><div class="curr" id="wCurr"></div></div>
+    <div class="wbar"><div class="seeds" id="wSeeds"></div></div>
+  </section>
 
   <!-- Экран уровня -->
   <section class="game" id="game">
@@ -362,7 +407,7 @@ h4{margin:6px 0 0;font-size:14px;text-transform:uppercase;letter-spacing:.5px;co
     carrot:  {e: '🥕', n: 'Морковь', cost: 15, t: 90,  xp: 5,  val: 35, lvl: 2},
     pumpkin: {e: '🎃', n: 'Тыква',   cost: 40, t: 300, xp: 12, val: 95, lvl: 3},
   };
-  const PLOT_COST = [0, 0, 3, 8]; // звёзды за открытие грядки
+  const PLOT_COST = [0, 0, 3, 8, 12, 16, 20, 25]; // звёзды за открытие грядки
   const STREAK = [{coins: 100}, {tickets: 1}, {coins: 150}, {gems: 1}, {coins: 250}, {tickets: 2}, {gems: 3, stars: 2}];
   const WHEEL = [{r: {coins: 50}, w: 30}, {r: {tickets: 1}, w: 12}, {r: {coins: 120}, w: 20}, {r: {gems: 1}, w: 10},
                  {r: {xp: 25}, w: 14}, {r: {coins: 300}, w: 6}, {r: {stars: 1}, w: 6}, {r: {gems: 3}, w: 2}];
@@ -409,7 +454,7 @@ h4{margin:6px 0 0;font-size:14px;text-transform:uppercase;letter-spacing:.5px;co
   const state = Object.assign({
     coins: 200, gems: 5, stars: 0, tickets: 1, xp: 0, level: 1, sound: true,
     streak: {day: 0, last: null}, wheelLast: null, plotsOpen: 2,
-    plots: [0, 1, 2, 3].map(() => ({crop: null, at: 0})),
+    plots: [],
     inv: {wheat: 0, carrot: 0, pumpkin: 0}, orders: [],
     stats: {harvest: 0, orders: 0, spins: 0, bonus: 0, levels: 0},
     lv: {best: {}, max: 1}, drum: 0, town: {b: {}, bank: 0, last: Date.now()},
@@ -439,6 +484,7 @@ h4{margin:6px 0 0;font-size:14px;text-transform:uppercase;letter-spacing:.5px;co
     if (Math.random() < .2) r.tickets = 1;
     return {who: CLIENTS[rnd(CLIENTS.length)], items, r};
   }
+  while (state.plots.length < PLOT_COST.length) state.plots.push({crop: null, at: 0});
   while (state.orders.length < 3) state.orders.push(newOrder());
   const bl = b => state.town.b[b.id] || 0;
   const popu = () => BUILD.reduce((a, b) => a + b.pop * bl(b), 0);
@@ -464,7 +510,7 @@ h4{margin:6px 0 0;font-size:14px;text-transform:uppercase;letter-spacing:.5px;co
   let modal = null, seed = 'wheat', spinning = false, wheelRot = 0, prev = {}, drumShow = ['🌾', '🥕', '🎃'];
 
   function hud(){
-    $('curr').innerHTML = Object.keys(CUR).map(k => `<div class="chip${prev[k] !== undefined && prev[k] !== state[k] ? ' pop' : ''}" title="${CUR[k]}">${ic(k)}<span>${state[k]}</span></div>`).join('');
+    $('curr').innerHTML = $('wCurr').innerHTML = Object.keys(CUR).map(k => `<div class="chip${prev[k] !== undefined && prev[k] !== state[k] ? ' pop' : ''}" title="${CUR[k]}">${ic(k)}<span>${state[k]}</span></div>`).join('');
     Object.keys(CUR).forEach(k => prev[k] = state[k]);
     $('lvl').textContent = state.level; $('playLvl').textContent = state.lv.max; $('xpText').textContent = state.xp + '/' + need();
     $('xpBar').style.width = Math.min(100, state.xp / need() * 100) + '%';
@@ -485,19 +531,9 @@ h4{margin:6px 0 0;font-size:14px;text-transform:uppercase;letter-spacing:.5px;co
   const prog = q => q.k === 'level' ? state.level : state.stats[q.k];
 
   const VIEWS = {
-    farm: ['Моя ферма', () => {
-      const now = Date.now();
-      return `<p class="hint">Выберите семена и нажмите на пустую грядку. Урожай идёт на склад — им выполняют заказы.</p>
-      <div class="seeds">${Object.keys(CROPS).map(k => { const c = CROPS[k], lock = c.lvl > state.level;
-        return `<button class="seed${k === seed ? ' sel' : ''}${lock ? ' lock' : ''}" data-act="seed" data-arg="${k}"><i>${c.e}</i>${c.n}<br>${lock ? '🔒 ур. ' + c.lvl : c.cost + ic('coins') + ' · ' + mmss(c.t)}</button>`; }).join('')}</div>
-      <div class="plots">${state.plots.map((p, i) => {
-        if (i >= state.plotsOpen) return `<button class="plot locked" data-act="unlock" data-arg="${i}"><i>🔒</i>${i === state.plotsOpen ? 'Открыть за ' + PLOT_COST[i] + ic('stars') : 'Закрыто'}</button>`;
-        if (!p.crop) return `<button class="plot" data-act="plant" data-arg="${i}"><i>➕</i>Посадить</button>`;
-        if (now >= p.at) return `<button class="plot ready" data-act="harvest" data-arg="${i}"><i>${CROPS[p.crop].e}</i>Собрать</button>`;
-        return `<button class="plot" data-act="boost" data-arg="${i}"><i>🌱</i>${mmss(Math.ceil((p.at - now) / 1000))}<span class="boost">⚡ ускорить за 1${ic('gems')}</span></button>`;
-      }).join('')}</div>
-      <div class="inv">${Object.keys(CROPS).map(k => `<span>${CROPS[k].e} ${state.inv[k]}</span>`).join('')}</div>`;
-    }],
+    store: ['Склад', () => `<p class="hint">Здесь лежит урожай с грядок и уровней. Его забирают клиенты в «Заказах».</p>` +
+      Object.keys(CROPS).map(k => `<div class="card"><div class="grow">${CROPS[k].e} ${CROPS[k].n}</div><b>${state.inv[k]} шт.</b></div>`).join('') +
+      `<button class="btn big" data-act="open" data-arg="orders">К заказам</button>`],
     orders: ['Заказы', () => `<p class="hint">Отдавайте урожай со склада и получайте монеты, звёзды и опыт.</p>` + state.orders.map((o, i) => `
       <div class="card"><div class="grow">${o.who}
         <div class="sub">${Object.keys(o.items).map(k => `<span class="${state.inv[k] >= o.items[k] ? 'ok' : 'no'}">${CROPS[k].e} ${state.inv[k]}/${o.items[k]}</span>`).join(' &nbsp; ')}</div>
@@ -554,7 +590,7 @@ h4{margin:6px 0 0;font-size:14px;text-transform:uppercase;letter-spacing:.5px;co
   };
   function nextDay(){ return state.streak.last === today(1) ? state.streak.day % 7 + 1 : 1; }
   function draw(){
-    hud();
+    hud(); if (world) drawWorld();
     if (!modal || spinning) return;
     const t = VIEWS[modal][0]; $('mTitle').textContent = typeof t === 'function' ? t() : t; $('mBody').innerHTML = VIEWS[modal][1]();
   }
@@ -564,6 +600,8 @@ h4{margin:6px 0 0;font-size:14px;text-transform:uppercase;letter-spacing:.5px;co
   // ---------- Действия ----------
   const ACT = {
     open(k){ modal = k; $('overlay').classList.add('open'); },
+    world(){ world = true; $('world').classList.add('open'); drawWorld(); const m = $('map'); m.scrollLeft = PX0 + 2 * STEP - m.clientWidth / 2; m.scrollTop = PY0 + STEP - m.clientHeight / 2 - 40; },
+    leave(){ world = false; $('world').classList.remove('open'); },
     close(){ if (spinning) return; modal = null; $('overlay').classList.remove('open'); },
     soon(n){ toast('«' + n + '» скоро откроется'); },
     sound(){ state.sound = !state.sound; toast(state.sound ? 'Звук включён' : 'Звук выключен'); },
@@ -606,6 +644,43 @@ h4{margin:6px 0 0;font-size:14px;text-transform:uppercase;letter-spacing:.5px;co
     },
     invite(){ if (!BOT_LINK) return toast('Приглашения заработают после подключения бота'); const url = 'https://t.me/share/url?url=' + encodeURIComponent(BOT_LINK) + '&text=' + encodeURIComponent('Заходи ко мне на ферму!'); tg && tg.openTelegramLink ? tg.openTelegramLink(url) : window.open(url); },
   };
+  // ---------- Открытая ферма ----------
+  let world = false, worldSig = '';
+  const PX0 = 304, PY0 = 422, STEP = 128;
+  const plotState = (p, now) => !p.crop ? 0 : now >= p.at ? 2 : 1;
+  const sigOf = () => { const now = Date.now(); return state.plots.map(p => plotState(p, now)).join('') + state.plotsOpen; };
+  function drawWorld(){
+    const now = Date.now();
+    $('wSeeds').innerHTML = Object.keys(CROPS).map(k => { const c = CROPS[k], lock = c.lvl > state.level;
+      return `<button class="seed${k === seed ? ' sel' : ''}${lock ? ' lock' : ''}" data-act="seed" data-arg="${k}"><i>${c.e}</i>${c.n} · ${state.inv[k]} шт.<br>${lock ? '🔒 ур. ' + c.lvl : c.cost + ic('coins') + ' · ' + mmss(c.t)}</button>`; }).join('');
+    const plots = state.plots.map((p, i) => {
+      const at = `style="left:${PX0 + i % 4 * STEP}px;top:${PY0 + Math.floor(i / 4) * STEP}px"`;
+      if (i >= state.plotsOpen) return `<button class="plot wplot locked" ${at} data-act="unlock" data-arg="${i}"><i>🔒</i>${i === state.plotsOpen ? PLOT_COST[i] + ic('stars') : ''}</button>`;
+      if (!p.crop) return `<button class="plot wplot" ${at} data-act="plant" data-arg="${i}"><i>➕</i>Посадить</button>`;
+      if (now >= p.at) return `<button class="plot wplot ready" ${at} data-act="harvest" data-arg="${i}"><i>${CROPS[p.crop].e}</i>Собрать</button>`;
+      return `<button class="plot wplot" ${at} data-act="boost" data-arg="${i}"><i>🌱</i><span class="tm" data-i="${i}">${mmss(Math.ceil((p.at - now) / 1000))}</span><span class="boost">⚡ 1${ic('gems')}</span></button>`;
+    }).join('');
+    const houses = BUILD.flatMap(b => Array(bl(b)).fill(b.e)).slice(0, 19), nOrd = state.orders.filter(canFill).length;
+    const lots = houses.map((e, i) => `<span class="lot" style="left:${950 + i % 4 * 76}px;top:${540 + Math.floor(i / 4) * 76}px">${e}</span>`).join('') +
+      `<button class="lot free" style="left:${950 + houses.length % 4 * 76}px;top:${540 + Math.floor(houses.length / 4) * 76}px" data-act="open" data-arg="town">+</button>`;
+    $('wObjs').innerHTML = plots + lots +
+      `<button class="obj big" style="left:470px;top:150px" data-act="open" data-arg="store"><i>🏡</i>Склад</button>
+       <button class="obj" style="left:770px;top:270px" data-act="open" data-arg="orders"><i>📋</i>Заказы${nOrd ? `<span class="dot">${nOrd}</span>` : ''}</button>
+       <button class="obj" style="left:1040px;top:420px" data-act="open" data-arg="town"><i>🏘️</i>${townName()}</button>`;
+    worldSig = sigOf();
+  }
+  function tickWorld(){
+    if (sigOf() !== worldSig) return drawWorld();
+    const now = Date.now();
+    document.querySelectorAll('#wObjs .tm').forEach(el => el.textContent = mmss(Math.max(0, Math.ceil((state.plots[el.dataset.i].at - now) / 1000))));
+  }
+  // перетаскивание карты мышью (на телефоне карта двигается пальцем сама)
+  { const map = $('map'); let pan = null, moved = false;
+    map.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; pan = {x: e.clientX, y: e.clientY, l: map.scrollLeft, t: map.scrollTop}; moved = false; });
+    window.addEventListener('pointermove', e => { if (!pan) return; const dx = e.clientX - pan.x, dy = e.clientY - pan.y; if (Math.abs(dx) + Math.abs(dy) > 6) moved = true; if (moved) { map.scrollLeft = pan.l - dx; map.scrollTop = pan.t - dy; } });
+    window.addEventListener('pointerup', () => { pan = null; });
+    map.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true); }
+
   // ---------- Уровни: головоломка с ящиками ----------
   const LEVELS = 30, N = 8;
   const SH = [
@@ -728,7 +803,7 @@ h4{margin:6px 0 0;font-size:14px;text-transform:uppercase;letter-spacing:.5px;co
     const b = e.target.closest('[data-act]'); if (!b || spinning) return;
     haptic(); ACT[b.dataset.act](b.dataset.arg); if (!spinning) finish();
   });
-  setInterval(() => { if (modal === 'farm') draw(); else dots(); }, 1000);
+  setInterval(() => { if (world) tickWorld(); dots(); }, 1000);
   draw();
 })();
 </script>
